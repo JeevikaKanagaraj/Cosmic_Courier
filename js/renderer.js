@@ -242,8 +242,15 @@ class Renderer {
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle);
 
-    if (ship.invulnTime > 0 && Math.floor(ship.invulnTime * 12) % 2 === 0) {
-      ctx.globalAlpha = 0.45;
+    if (ship.invulnTime > 0) {
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 24, 0, Math.PI * 2);
+      ctx.stroke();
+      if (Math.floor(ship.invulnTime * 12) % 2 === 0) {
+        ctx.globalAlpha = 0.45;
+      }
     }
 
     // Ship body
