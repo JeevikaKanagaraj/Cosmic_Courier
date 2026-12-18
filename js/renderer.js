@@ -343,6 +343,29 @@ class Renderer {
     this.drawParticles();
     this.drawShip(state.ship);
 
+    if (state.allCollected) {
+      const dz = state.level.deliveryZone;
+      const dx = dz.x - state.ship.x;
+      const dy = dz.y - state.ship.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > dz.radius + 45) {
+        const ang = Math.atan2(dy, dx);
+        const ax = state.ship.x + Math.cos(ang) * 34;
+        const ay = state.ship.y + Math.sin(ang) * 34;
+        ctx.save();
+        ctx.translate(ax, ay);
+        ctx.rotate(ang);
+        ctx.fillStyle = '#2ed573';
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-4, -5);
+        ctx.lineTo(-4, 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
     ctx.restore();
   }
 }
