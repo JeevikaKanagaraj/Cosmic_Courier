@@ -8,6 +8,10 @@ const DEFAULT_DATA = {
     1: 0,
     2: 0
   },
+  bestTimes: {
+    1: 0,
+    2: 0
+  },
   settings: {
     musicVolume: 0.6,
     sfxVolume: 0.75,
@@ -27,6 +31,10 @@ const Storage = {
         bestScores: {
           1: parsed.bestScores?.[1] || 0,
           2: parsed.bestScores?.[2] || 0
+        },
+        bestTimes: {
+          1: parsed.bestTimes?.[1] || 0,
+          2: parsed.bestTimes?.[2] || 0
         },
         settings: {
           musicVolume: parsed.settings?.musicVolume ?? DEFAULT_DATA.settings.musicVolume,
