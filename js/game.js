@@ -152,7 +152,9 @@
 
     const total = gameState.packages.length;
     document.getElementById('hudCargo').textContent = `${gameState.collectedCount} / ${total}`;
-    document.getElementById('hudHull').textContent = '♥'.repeat(Math.max(0, gameState.hull)) || '—';
+    const hullEl = document.getElementById('hudHull');
+    hullEl.textContent = '♥'.repeat(Math.max(0, gameState.hull)) || '—';
+    hullEl.classList.toggle('hull-critical', gameState.hull === 1);
 
     const objEl = document.getElementById('hudObjective');
     if (!gameState.allCollected) {
@@ -221,6 +223,9 @@
     renderer.spawnParticles(gameState.ship.x, gameState.ship.y, '#ff4757', 22, 190);
     updateHUD();
 
+    if (gameState.hull === 1) {
+      setTimeout(() => AudioEngine.playWarning(), 220);
+    }
     if (gameState.hull <= 0) {
       endLevel(false, 'Hull integrity reached zero.');
     }
