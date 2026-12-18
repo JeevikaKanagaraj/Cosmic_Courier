@@ -395,6 +395,13 @@
     keys[e.code] = false;
   });
 
+  window.addEventListener('blur', () => {
+    keys = {};
+    if (appState === 'playing') {
+      showScreen('pause');
+    }
+  });
+
   // Button bindings
   document.getElementById('btnSkipIntro').addEventListener('click', () => {
     AudioEngine.playUI();
