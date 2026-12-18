@@ -8,6 +8,7 @@ class Renderer {
     this.height = 720;
     this.stars = this.createStarfield(140);
     this.particles = [];
+    this.popups = [];
     this.shakeTime = 0;
     this.shakeIntensity = 0;
   }
@@ -65,6 +66,10 @@ class Renderer {
     });
   }
 
+  spawnPopup(x, y, text, color = '#ffb020') {
+    this.popups.push({ x, y, text, color, life: 1.0, maxLife: 1.0 });
+  }
+
   updateParticles(dt) {
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
@@ -74,6 +79,12 @@ class Renderer {
       if (p.life <= 0) {
         this.particles.splice(i, 1);
       }
+    }
+    for (let i = this.popups.length - 1; i >= 0; i--) {
+      const pop = this.popups[i];
+      pop.y -= 36 * dt;
+      pop.life -= dt;
+      if (pop.life <= 0) this.popups.splice(i, 1);
     }
     if (this.shakeTime > 0) {
       this.shakeTime = Math.max(0, this.shakeTime - dt);
@@ -293,6 +304,13 @@ class Renderer {
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();
     }
+    for (const pop of this.popups) {
+      ctx.globalAlpha = Math.max(0, pop.life / pop.maxLife);
+      ctx.fillStyle = pop.color;
+      ctx.font = 'bold 16px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pop.text, pop.x, pop.y);
+    }
     ctx.globalAlpha = 1;
   }
 
@@ -304,6 +322,12 @@ class Renderer {
   renderGame(state) {
     const ctx = this.ctx;
     ctx.save();
+    for (let i = this.popups.length - 1; i >= 0; i--) {
+      const pop = this.popups[i];
+      pop.y -= 36 * dt;
+      pop.life -= dt;
+      if (pop.life <= 0) this.popups.splice(i, 1);
+    }
     if (this.shakeTime > 0) {
       const dx = (Math.random() - 0.5) * this.shakeIntensity;
       const dy = (Math.random() - 0.5) * this.shakeIntensity;
