@@ -106,6 +106,7 @@
     if (!level) return;
 
     renderer.particles = [];
+    renderer.popups = [];
     gameState = {
       levelId,
       level,
@@ -308,6 +309,7 @@
         gameState.score += 250;
         AudioEngine.playPickup();
         renderer.spawnParticles(pkg.x, pkg.y, '#ffb020', 20, 140);
+        renderer.spawnPopup(pkg.x, pkg.y - 16, '+250', '#ffb020');
         if (gameState.collectedCount === gameState.packages.length) {
           gameState.allCollected = true;
         }
@@ -321,6 +323,7 @@
       if (Math.hypot(ship.x - dz.x, ship.y - dz.y) < dz.radius) {
         AudioEngine.playDelivery();
         renderer.spawnParticles(dz.x, dz.y, '#2ed573', 32, 200);
+        renderer.spawnPopup(dz.x, dz.y - 24, 'DELIVERED!', '#2ed573');
         endLevel(true, 'All orbital cargo delivered safely!');
         return;
       }
