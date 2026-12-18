@@ -207,11 +207,12 @@ class Renderer {
     }
   }
 
-  drawObstacles(obstacles) {
+  drawObstacles(obstacles, time) {
     const ctx = this.ctx;
-    for (const obs of obstacles) {
+    obstacles.forEach((obs, idx) => {
       ctx.save();
       ctx.translate(obs.x, obs.y);
+      ctx.rotate(time * (idx % 2 === 0 ? 0.25 : -0.2));
       ctx.fillStyle = '#2b334d';
       ctx.strokeStyle = '#5a6b99';
       ctx.lineWidth = 2.5;
@@ -229,7 +230,7 @@ class Renderer {
       ctx.fill();
       ctx.stroke();
       ctx.restore();
-    }
+    });
   }
 
   drawMovingBlockers(blockers) {
@@ -338,7 +339,7 @@ class Renderer {
     this.drawPlanets(state.level.planets);
     this.drawDeliveryZone(state.level.deliveryZone, state.elapsed, state.allCollected);
     this.drawPackages(state.packages, state.elapsed);
-    this.drawObstacles(state.level.obstacles);
+    this.drawObstacles(state.level.obstacles, state.elapsed);
     this.drawMovingBlockers(state.movingBlockers);
     this.drawParticles();
     this.drawShip(state.ship);
