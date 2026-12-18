@@ -381,6 +381,14 @@
       AudioEngine.playUI();
       startLevel(gameState.levelId);
     }
+    if (e.code === 'KeyF') {
+      toggleFullscreen();
+    }
+    if ((e.code === 'Space' || e.code === 'Enter') && appState === 'intro') {
+      AudioEngine.playUI();
+      if (introTimer) clearInterval(introTimer);
+      showScreen('menu');
+    }
   });
 
   window.addEventListener('keyup', (e) => {
