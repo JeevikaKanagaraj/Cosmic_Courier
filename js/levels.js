@@ -8,7 +8,7 @@ const LEVELS = {
     timeLimit: 0, // No time pressure
     musicTrack: 'level1',
     spawn: { x: 140, y: 360, angle: 0 },
-    deliveryZone: { x: 1100, y: 360, radius: 52, label: 'ORBITAL HUB ALPHA' },
+    deliveryZone: { x: 1100, y: 360, radius: 52, label: 'ORBITAL HUB ALPHA', ringColor: '#00f0ff' },
     planets: [
       { x: 240, y: 150, radius: 58, color1: '#2d7bff', color2: '#102454', ring: true },
       { x: 980, y: 580, radius: 74, color1: '#7b3fe4', color2: '#1d1038', ring: false }
@@ -32,7 +32,7 @@ const LEVELS = {
     timeLimit: 75,
     musicTrack: 'level2',
     spawn: { x: 110, y: 600, angle: -0.4 },
-    deliveryZone: { x: 1130, y: 150, radius: 46, label: 'NEXUS STATION' },
+    deliveryZone: { x: 1130, y: 150, radius: 46, label: 'NEXUS STATION', ringColor: '#2d7bff' },
     planets: [
       { x: 180, y: 160, radius: 64, color1: '#ffb020', color2: '#4d2208', ring: false },
       { x: 1050, y: 570, radius: 82, color1: '#00f0ff', color2: '#092c42', ring: true }
