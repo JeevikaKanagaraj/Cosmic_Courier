@@ -85,10 +85,20 @@
     btn2.disabled = !l2Unlocked;
     btn2.textContent = l2Unlocked ? 'Launch Sector 02' : 'Locked';
 
+    const formatTime = (t) => {
+      if (!t || t <= 0) return '—';
+      const secs = Math.floor(t);
+      return `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    };
+
     document.getElementById('metaLevel1').textContent =
-      saveData.bestScores[1] > 0 ? `Best Score: ${saveData.bestScores[1]}` : 'Best Score: —';
+      saveData.bestScores[1] > 0
+        ? `Best: ${saveData.bestScores[1]} pts (${formatTime(saveData.bestTimes?.[1])})`
+        : 'Best Score: —';
     document.getElementById('metaLevel2').textContent =
-      saveData.bestScores[2] > 0 ? `Best Score: ${saveData.bestScores[2]}` : 'Best Score: —';
+      saveData.bestScores[2] > 0
+        ? `Best: ${saveData.bestScores[2]} pts (${formatTime(saveData.bestTimes?.[2])})`
+        : 'Best Score: —';
   }
 
   function refreshSettingsUI() {
@@ -174,6 +184,11 @@
 
       if (gameState.score > (saveData.bestScores[gameState.levelId] || 0)) {
         saveData.bestScores[gameState.levelId] = gameState.score;
+      }
+      if (!saveData.bestTimes) saveData.bestTimes = { 1: 0, 2: 0 };
+      const prevTime = saveData.bestTimes[gameState.levelId] || 0;
+      if (prevTime === 0 || gameState.elapsed < prevTime) {
+        saveData.bestTimes[gameState.levelId] = gameState.elapsed;
       }
       if (gameState.levelId === 1 && saveData.unlockedLevel < 2) {
         saveData.unlockedLevel = 2;
