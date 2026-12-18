@@ -158,7 +158,7 @@ class Renderer {
     ctx.translate(zone.x, zone.y);
 
     // Outer glow ring
-    ctx.strokeStyle = allCollected ? '#2ed573' : '#00f0ff';
+    ctx.strokeStyle = allCollected ? '#2ed573' : (zone.ringColor || '#00f0ff');
     ctx.lineWidth = 3;
     ctx.setLineDash([10, 6]);
     ctx.rotate(time * 0.6);
