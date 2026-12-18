@@ -473,6 +473,15 @@ html, body {
   letter-spacing: 2px;
 }
 
+#hudHull.hull-critical {
+  animation: hullPulse 0.7s ease-in-out infinite;
+}
+
+@keyframes hullPulse {
+  0%, 100% { opacity: 1; text-shadow: 0 0 8px rgba(255, 71, 87, 0.8); }
+  50% { opacity: 0.4; text-shadow: none; }
+}
+
 #hudCargo {
   color: var(--amber);
 }
