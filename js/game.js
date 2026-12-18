@@ -201,6 +201,18 @@
     document.getElementById('resultBadge').textContent = won ? 'MISSION COMPLETE' : 'MISSION FAILED';
     document.getElementById('resultTitle').textContent = won ? 'Delivery Successful!' : 'Ship Lost';
     document.getElementById('resultMessage').textContent = reason;
+
+    const rankEl = document.getElementById('resultRank');
+    if (won) {
+      const rank = gameState.hull === 3 && gameState.score >= 1000 ? 'S'
+        : gameState.hull >= 2 && gameState.score >= 750 ? 'A'
+        : gameState.score >= 500 ? 'B' : 'C';
+      rankEl.textContent = `RANK: ${rank}`;
+      rankEl.classList.remove('hidden');
+    } else {
+      rankEl.classList.add('hidden');
+    }
+
     document.getElementById('resScore').textContent = gameState.score;
 
     const secs = Math.floor(gameState.elapsed);
