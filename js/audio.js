@@ -111,6 +111,11 @@ class SoundEngine {
     });
   }
 
+  playWarning() {
+    this.init();
+    this.playTone(880, 0.09, 'square', 0.14, 'sfx', 660);
+  }
+
   startMusic(trackName) {
     if (this.currentTrack === trackName) return;
     this.stopMusic();
