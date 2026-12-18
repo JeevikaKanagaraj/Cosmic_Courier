@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cosmic Courier — Space Delivery Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <!-- Cinematic Intro Overlay -->
+    <div id="introScreen" class="overlay active">
+      <div class="intro-content">
+        <div class="logo-badge">ORBITAL LOGISTICS DIVISION</div>
+        <h1 class="game-logo intro-logo">COSMIC COURIER</h1>
+        <div class="dialogue-box">
+          <div class="dialogue-speaker">DISPATCHER // HQ</div>
+          <p id="introDialogue" class="dialogue-text"></p>
+        </div>
+        <div class="intro-actions">
+          <button id="btnSkipIntro" class="btn btn-secondary">Skip Intro</button>
+          <button id="btnStartFromIntro" class="btn btn-primary hidden">Launch Mission</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div id="menuScreen" class="overlay">
+      <div class="menu-panel">
+        <div class="logo-badge">GALACTIC DELIVERY NETWORK</div>
+        <h1 class="game-logo">COSMIC COURIER</h1>
+        <p class="subtitle">Precision Orbital Navigation &amp; Express Freight</p>
+        <nav class="menu-buttons">
+          <button id="btnPlay" class="btn btn-primary">Play</button>
+          <button id="btnLevelSelect" class="btn btn-secondary">Level Selection</button>
+          <button id="btnSettings" class="btn btn-secondary">Settings</button>
+          <button id="btnInstructions" class="btn btn-secondary">Instructions</button>
+        </nav>
+        <div class="menu-footer">
+          <span class="hint-pill">WASD / Arrows: Fly</span>
+          <span class="hint-pill">ESC: Pause</span>
+          <span class="hint-pill">R: Restart</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection -->
+    <div id="levelSelectScreen" class="overlay">
+      <div class="panel">
+        <h2 class="panel-title">Select Sector</h2>
+        <div class="level-grid">
+          <div class="level-card" data-level="1" id="cardLevel1">
+            <div class="level-header">
+              <span class="level-num">SECTOR 01</span>
+              <span class="level-status unlocked" id="statusLevel1">UNLOCKED</span>
+            </div>
+            <h3>First Delivery</h3>
+            <p>Orbital training ground. Master thrust, inertia, package pickup, and station docking with no time pressure.</p>
+            <div class="level-meta" id="metaLevel1">Best Score: —</div>
+            <button class="btn btn-primary btn-level-start" data-level="1">Launch Sector 01</button>
+          </div>
+
+          <div class="level-card locked" data-level="2" id="cardLevel2">
+            <div class="level-header">
+              <span class="level-num">SECTOR 02</span>
+              <span class="level-status locked" id="statusLevel2">LOCKED</span>
+            </div>
+            <h3>Cosmic Traffic</h3>
+            <p>High-density asteroid lanes, moving orbital blockers, and strict delivery windows. Complete Sector 01 to unlock.</p>
+            <div class="level-meta" id="metaLevel2">Best Score: —</div>
+            <button class="btn btn-primary btn-level-start" data-level="2" id="btnStartLevel2" disabled>Locked</button>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btnBackFromLevels" class="btn btn-secondary">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div id="settingsScreen" class="overlay">
+      <div class="panel panel-narrow">
+        <h2 class="panel-title">System Settings</h2>
+        <div class="settings-list">
+          <div class="setting-row">
+            <label for="sliderMusic">Music Volume</label>
+            <div class="setting-control">
+              <input type="range" id="sliderMusic" min="0" max="100" value="60" />
+              <span id="valMusic">60%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="sliderSfx">SFX Volume</label>
+            <div class="setting-control">
+              <input type="range" id="sliderSfx" min="0" max="100" value="75" />
+              <span id="valSfx">75%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="chkMute">Mute All Audio</label>
+            <div class="setting-control">
+              <input type="checkbox" id="chkMute" class="toggle-checkbox" />
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="selectControls">Control Scheme</label>
+            <div class="setting-control">
+              <select id="selectControls" class="select-input">
+                <option value="both">WASD + Arrow Keys</option>
+                <option value="wasd">WASD Only</option>
+                <option value="arrows">Arrow Keys Only</option>
+              </select>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label>Display Mode</label>
+            <div class="setting-control">
+              <button id="btnToggleFullscreenSettings" class="btn btn-secondary btn-sm">Toggle Fullscreen</button>
+            </div>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btnResetProgress" class="btn btn-danger btn-sm">Reset Progress</button>
+          <button id="btnBackFromSettings" class="btn btn-primary">Save &amp; Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructionsScreen" class="overlay">
+      <div class="panel panel-narrow">
+        <h2 class="panel-title">Courier Briefing</h2>
+        <div class="instructions-grid">
+          <div class="inst-block">
+            <h3>Flight Controls</h3>
+            <ul>
+              <li><strong>W / Up Arrow</strong> — Main Thruster (Forward)</li>
+              <li><strong>S / Down Arrow</strong> — Reverse Thruster</li>
+              <li><strong>A / D or Left / Right</strong> — Rotate Ship</li>
+              <li><strong>ESC</strong> — Pause / Resume</li>
+              <li><strong>R</strong> — Quick Restart Level</li>
+            </ul>
+          </div>
+          <div class="inst-block">
+            <h3>Mission Objectives</h3>
+            <ul>
+              <li>Fly into glowing <strong>Amber Cargo Pods</strong> to collect packages.</li>
+              <li>Deliver collected packages to the pulsing <strong>Cyan Delivery Beacon</strong>.</li>
+              <li>Avoid asteroids, station walls, and moving traffic blockers.</li>
+              <li>Your hull has limited integrity — 3 hits will destroy your ship!</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button id="btnBackFromInstructions" class="btn btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gameplay HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-group">
+          <div class="hud-pill">
+            <span class="hud-label">SECTOR</span>
+            <span class="hud-value" id="hudLevel">01 — First Delivery</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value" id="hudScore">0</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">TIME</span>
+            <span class="hud-value" id="hudTimer">∞</span>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="hud-pill">
+            <span class="hud-label">CARGO</span>
+            <span class="hud-value" id="hudCargo">0 / 2</span>
+          </div>
+          <div class="hud-pill">
+            <span class="hud-label">HULL</span>
+            <span class="hud-value" id="hudHull">♥♥♥</span>
+          </div>
+          <button id="btnHudPause" class="btn-icon" title="Pause (ESC)">❚❚</button>
+          <button id="btnHudFullscreen" class="btn-icon" title="Fullscreen">⛶</button>
+        </div>
+      </div>
+      <div class="hud-objective" id="hudObjective">Objective: Collect Cargo Pod (0/2)</div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseScreen" class="overlay">
+      <div class="panel panel-narrow">
+        <h2 class="panel-title">Mission Paused</h2>
+        <div class="menu-buttons">
+          <button id="btnResume" class="btn btn-primary">Resume</button>
+          <button id="btnPauseRestart" class="btn btn-secondary">Restart Level (R)</button>
+          <button id="btnPauseSettings" class="btn btn-secondary">Settings</button>
+          <button id="btnPauseMenu" class="btn btn-secondary">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win / Lose Result Overlay -->
+    <div id="resultScreen" class="overlay">
+      <div class="panel panel-narrow">
+        <div class="logo-badge" id="resultBadge">MISSION COMPLETE</div>
+        <h2 class="panel-title" id="resultTitle">Delivery Successful!</h2>
+        <p class="subtitle" id="resultMessage">All packages delivered safely.</p>
+        <div class="result-stats">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span class="stat-val" id="resScore">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span class="stat-val" id="resTime">00:00</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DELIVERED</span>
+            <span class="stat-val" id="resCargo">0 / 0</span>
+          </div>
+        </div>
+        <div class="menu-buttons">
+          <button id="btnNextLevel" class="btn btn-primary hidden">Next Sector</button>
+          <button id="btnRetryLevel" class="btn btn-primary">Retry Sector</button>
+          <button id="btnResultMenu" class="btn btn-secondary">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
