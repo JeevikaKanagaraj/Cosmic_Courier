@@ -91,6 +91,16 @@ class Renderer {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, this.width, this.height);
 
+    // Subtle nebula clouds
+    const neb1 = ctx.createRadialGradient(
+      this.width * 0.25, this.height * 0.3, 10,
+      this.width * 0.25, this.height * 0.3, 280
+    );
+    neb1.addColorStop(0, 'rgba(45, 123, 255, 0.1)');
+    neb1.addColorStop(1, 'rgba(45, 123, 255, 0)');
+    ctx.fillStyle = neb1;
+    ctx.fillRect(0, 0, this.width, this.height);
+
     // Parallax stars
     for (const s of this.stars) {
       const px = (s.x - camOffsetX * s.depth + this.width) % this.width;
